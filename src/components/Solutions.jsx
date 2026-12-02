@@ -1,133 +1,140 @@
-import React from "react";
-import { motion } from "framer-motion";
-import {
-  FileCheck2,
-  Cloud,
-  Cpu,
-  CheckCircle2,
-  ChevronRight,
-  ShieldCheck,
-} from "lucide-react";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
+import { FileCheck2, Cloud, Cpu, CheckCircle2, ArrowRight } from "lucide-react";
+import SectionHeading from "./ui/SectionHeading";
 
 const solutions = [
   {
-    id: 1,
     tag: "Most Popular",
     title: "TallyPrime Silver & Gold",
     desc: "Complete accounting, GST returns, e-invoicing, e-way bills, stock management aur automated bank reconciliation.",
-    icon: <FileCheck2 className="w-8 h-8 text-blue-600" />,
-    features: [
-      "Single User & Multi-User Licenses",
-      "One-Click E-Way Bill & E-Invoice",
-      "Full GST & TDS Audit Trail",
-    ],
-    badgeColor: "bg-blue-50 text-blue-700 border-blue-200",
-    hoverBorder: "hover:border-blue-500",
+    icon: FileCheck2,
+    features: ["Single & Multi-User Licenses", "One-Click E-Way Bill & E-Invoice", "Full GST & TDS Audit Trail"],
+    glow: "rgba(178,110,60,0.18)",
+    check: "text-caramel",
+    grad: "from-caramel to-honey",
+    soft: "bg-caramel/10 text-caramel border-caramel/20",
   },
   {
-    id: 2,
     tag: "High Growth",
     title: "Dev Bhomi Cloud Tally",
-    desc: "Apna Tally secure cloud server par chalayein. Office, ghar ya travel ke waqt kisi bhi laptop ya mobile se login karein.",
-    icon: <Cloud className="w-8 h-8 text-emerald-600" />,
-    features: [
-      "Zero Local Server Maintenance",
-      "Automatic Daily Cloud Backups",
-      "Ransomware & Virus Protection",
-    ],
-    badgeColor: "bg-emerald-50 text-emerald-700 border-emerald-200",
-    hoverBorder: "hover:border-emerald-500",
+    desc: "Apna Tally secure cloud server par chalayein. Office, ghar ya travel — kisi bhi laptop ya mobile se login karein.",
+    icon: Cloud,
+    features: ["Zero Local Server Maintenance", "Automatic Daily Cloud Backups", "Ransomware & Virus Protection"],
+    glow: "rgba(47,127,134,0.18)",
+    check: "text-teal",
+    grad: "from-teal to-sage",
+    soft: "bg-teal/10 text-teal border-teal/20",
   },
   {
-    id: 3,
-    tag: "Enterprise Tailored",
+    tag: "Tailor-Made",
     title: "Custom ERP & TDL Modules",
-    desc: "Aapke business ke unique workflow ke hisaab se customized software reporting, approval hierarchy aur third-party API integration.",
-    icon: <Cpu className="w-8 h-8 text-indigo-600" />,
-    features: [
-      "Customized Invoice & Barcodes",
-      "WhatsApp Automated Alerts",
-      "Multi-Branch Consolidated MIS",
-    ],
-    badgeColor: "bg-indigo-50 text-indigo-700 border-indigo-200",
-    hoverBorder: "hover:border-indigo-500",
+    desc: "Aapke business ke unique workflow ke hisaab se customized reports, approval hierarchy aur third-party API integration.",
+    icon: Cpu,
+    features: ["Custom Invoice & Barcodes", "WhatsApp Automated Alerts", "Multi-Branch Consolidated MIS"],
+    glow: "rgba(196,85,63,0.16)",
+    check: "text-berry",
+    grad: "from-berry to-caramel",
+    soft: "bg-berry/10 text-berry border-berry/20",
   },
 ];
 
-const Solutions = () => {
+const TiltCard = ({ item, index }) => {
+  const mx = useMotionValue(0.5);
+  const my = useMotionValue(0.5);
+  const rx = useSpring(useTransform(my, [0, 1], [7, -7]), { stiffness: 200, damping: 20 });
+  const ry = useSpring(useTransform(mx, [0, 1], [-7, 7]), { stiffness: 200, damping: 20 });
+  const bg = useTransform([mx, my], ([x, y]) => `radial-gradient(320px circle at ${x * 100}% ${y * 100}%, ${item.glow}, transparent 70%)`);
+
+  const onMove = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    mx.set((e.clientX - r.left) / r.width);
+    my.set((e.clientY - r.top) / r.height);
+  };
+  const reset = () => {
+    mx.set(0.5);
+    my.set(0.5);
+  };
+
+  const Icon = item.icon;
+
   return (
-    <section id="solutions" className="py-24 bg-white relative">
-      <div className="max-w-7xl mx-auto px-6">
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs font-extrabold text-blue-600 tracking-wider uppercase bg-blue-50 px-3.5 py-1.5 rounded-full border border-blue-100">
-            Enterprise Solutions
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-4 tracking-tight">
-            Designed for Modern Businesses in Dev Bhomi
-          </h2>
-          <p className="text-slate-600 mt-3 text-base">
-            Licensing se lekar implementation aur daily maintenance tak — hum
-            provide karte hain end-to-end software solutions.
-          </p>
+    <motion.div
+      initial={{ opacity: 0, y: 50 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-60px" }}
+      transition={{ duration: 0.8, delay: index * 0.12, ease: [0.16, 1, 0.3, 1] }}
+      style={{ perspective: 1000 }}
+    >
+      <motion.div
+        onMouseMove={onMove}
+        onMouseLeave={reset}
+        style={{ rotateX: rx, rotateY: ry }}
+        className="group relative h-full bg-foam rounded-[28px] p-7 sm:p-8 border border-sand shadow-[0_10px_40px_rgba(42,24,14,0.05)] hover:shadow-[0_30px_60px_rgba(42,24,14,0.12)] transition-shadow duration-500 flex flex-col overflow-hidden"
+      >
+        <motion.div style={{ background: bg }} className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+        <div className={`absolute top-0 inset-x-0 h-1.5 bg-linear-to-r ${item.grad}`} />
+
+        <div className="relative flex items-center justify-between mb-7">
+          <motion.div
+            whileHover={{ rotate: [0, -12, 12, 0] }}
+            transition={{ duration: 0.6 }}
+            className={`w-14 h-14 rounded-2xl bg-linear-to-br ${item.grad} flex items-center justify-center text-white shadow-lg`}
+          >
+            <Icon className="w-7 h-7" />
+          </motion.div>
+          <span className={`text-[10.5px] font-extrabold uppercase tracking-wider px-3 py-1 rounded-full border ${item.soft}`}>{item.tag}</span>
         </div>
 
-        {/* Product Cards */}
-        <div className="grid md:grid-cols-3 gap-8">
-          {solutions.map((item) => (
+        <h3 className="relative font-display text-2xl font-semibold text-mocha mb-3">{item.title}</h3>
+        <p className="relative text-bean text-sm leading-relaxed mb-6">{item.desc}</p>
+
+        <div className="relative space-y-3 border-t border-dashed border-sand pt-6 mb-8">
+          {item.features.map((f, i) => (
             <motion.div
-              key={item.id}
-              whileHover={{ y: -6 }}
-              transition={{ duration: 0.25 }}
-              className={`bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-2xl transition-all duration-300 ${item.hoverBorder} flex flex-col justify-between`}
+              key={f}
+              initial={{ opacity: 0, x: -12 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.4 + i * 0.1 + index * 0.1 }}
+              className="flex items-center gap-2.5 text-[13px] font-semibold text-roast"
             >
-              <div>
-                <div className="flex items-center justify-between mb-6">
-                  <div className="w-14 h-14 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-center shadow-inner">
-                    {item.icon}
-                  </div>
-                  <span
-                    className={`text-[11px] font-extrabold uppercase tracking-wide px-3 py-1 rounded-full border ${item.badgeColor}`}
-                  >
-                    {item.tag}
-                  </span>
-                </div>
-
-                <h3 className="text-xl font-extrabold text-slate-900 mb-3">
-                  {item.title}
-                </h3>
-                <p className="text-slate-600 text-sm leading-relaxed mb-6">
-                  {item.desc}
-                </p>
-
-                <div className="space-y-3 border-t border-slate-100 pt-6">
-                  {item.features.map((feat, idx) => (
-                    <div
-                      key={idx}
-                      className="flex items-center gap-2.5 text-xs font-semibold text-slate-700"
-                    >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-500 flex-shrink-0" />
-                      <span>{feat}</span>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="mt-8 pt-6 border-t border-slate-100">
-                <a
-                  href="#demo"
-                  className="w-full py-3.5 rounded-xl bg-slate-50 hover:bg-blue-600 hover:text-white text-slate-800 text-sm font-bold border border-slate-200 hover:border-transparent transition flex items-center justify-center gap-2 group"
-                >
-                  <span>Request Quotation</span>
-                  <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </div>
+              <CheckCircle2 className={`w-4 h-4 shrink-0 ${item.check}`} />
+              {f}
             </motion.div>
           ))}
         </div>
-      </div>
-    </section>
+
+        <a
+          href="#demo"
+          className="relative mt-auto w-full py-3.5 rounded-xl bg-latte text-mocha text-sm font-bold border border-sand overflow-hidden flex items-center justify-center gap-2 group/btn"
+        >
+          <span className={`absolute inset-0 bg-linear-to-r ${item.grad} translate-y-full group-hover/btn:translate-y-0 transition-transform duration-500 ease-out`} />
+          <span className="relative group-hover/btn:text-white transition-colors">Request Quotation</span>
+          <ArrowRight className="relative w-4 h-4 group-hover/btn:text-white group-hover/btn:translate-x-1 transition" />
+        </a>
+      </motion.div>
+    </motion.div>
   );
 };
+
+const Solutions = () => (
+  <section id="solutions" className="relative py-24 bg-cream grain overflow-hidden">
+    <div className="absolute top-20 -right-32 w-96 h-96 bg-honey/20 rounded-full blur-3xl animate-blob" />
+    <div className="absolute bottom-0 -left-32 w-96 h-96 bg-sage/15 rounded-full blur-3xl animate-blob [animation-delay:-9s]" />
+    <div className="relative max-w-7xl mx-auto px-6">
+      <SectionHeading
+        badge="Enterprise Solutions"
+        title="Designed for modern businesses of"
+        highlight="Devbhoomi."
+        subtitle="Licensing se lekar implementation aur daily maintenance tak — hum dete hain end-to-end Tally & ERP solutions."
+      />
+      <div className="grid md:grid-cols-3 gap-7">
+        {solutions.map((item, i) => (
+          <TiltCard key={item.title} item={item} index={i} />
+        ))}
+      </div>
+    </div>
+  </section>
+);
 
 export default Solutions;

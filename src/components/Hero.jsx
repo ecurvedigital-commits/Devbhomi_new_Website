@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   ArrowRight,
@@ -200,8 +200,43 @@ const Hero = () => {
             </div>
           </div>
 
-          <div className="lg:col-span-5 relative">
+          <motion.div
+            initial={{ opacity: 0, x: 60, rotate: 2 }}
+            animate={{ opacity: 1, x: 0, rotate: 0 }}
+            transition={{ duration: 1, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="lg:col-span-5 relative"
+          >
             <div className="relative mx-auto max-w-[520px] w-full">
+              {/* Floating chips */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1.1, type: "spring", stiffness: 200 }}
+                className="hidden sm:flex absolute -left-10 top-10 z-30 animate-float items-center gap-2.5 bg-[#FFFDF9] border border-[#E6D5C3] rounded-2xl px-3.5 py-2.5 shadow-xl"
+              >
+                <span className="w-8 h-8 rounded-xl bg-[#5E8C6A]/15 text-[#5E8C6A] flex items-center justify-center">
+                  <CheckCircle2 className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-[10px] font-bold text-[#6E5443] uppercase">e-Invoice</p>
+                  <p className="text-xs font-extrabold text-[#2A180E]">IRN Generated</p>
+                </div>
+              </motion.div>
+              <motion.div
+                initial={{ opacity: 0, scale: 0.6 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 1.35, type: "spring", stiffness: 200 }}
+                className="hidden sm:flex absolute -right-6 bottom-16 z-30 animate-float-slow items-center gap-2.5 bg-[#FFFDF9] border border-[#E6D5C3] rounded-2xl px-3.5 py-2.5 shadow-xl"
+              >
+                <span className="w-8 h-8 rounded-xl bg-[#2F7F86]/15 text-[#2F7F86] flex items-center justify-center">
+                  <ShieldCheck className="w-4 h-4" />
+                </span>
+                <div>
+                  <p className="text-[10px] font-bold text-[#6E5443] uppercase">Cloud Backup</p>
+                  <p className="text-xs font-extrabold text-[#2A180E]">Synced 2 min ago</p>
+                </div>
+              </motion.div>
+              <div className="absolute -inset-10 -z-10 bg-gradient-to-br from-[#E0A84F]/25 via-[#B26E3C]/10 to-[#2F7F86]/20 blur-3xl rounded-full animate-blob" />
               <div className="relative bg-[#1E140E] p-2.5 sm:p-3 rounded-t-[22px] sm:rounded-t-[26px] border border-[#DFCBB9] shadow-2xl">
                 <div className="absolute top-1.5 left-1/2 -translate-x-1/2 flex items-center justify-center z-20">
                   <span className="w-1.5 h-1.5 rounded-full bg-[#3F2B1F] border border-[#2B180E]" />
@@ -275,7 +310,7 @@ const Hero = () => {
               <div className="h-1 bg-[#A89483] rounded-b-2xl mx-3 sm:mx-6 shadow-xl" />
               <div className="w-4/5 mx-auto h-3.5 bg-[#422B1D]/25 blur-md rounded-full mt-1.5" />
             </div>
-          </div>
+          </motion.div>
         </div>
       </div>
 

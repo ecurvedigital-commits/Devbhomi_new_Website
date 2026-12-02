@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { Phone, ArrowRight, Menu, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -16,17 +16,28 @@ const Navbar = () => {
   }, []);
 
   const navItems = [
-    { id: "solutions", label: "Solutions", href: "#solutions" },
-    {
-      id: "tally-cloud",
-      label: "Tally on Cloud",
-      href: "#cloud",
-      badge: "Cloud 4.1",
-    },
+    { id: "solutions", label: "Solutions", href: "#solutions", badge: "Cloud" },
+    { id: "features", label: "Features", href: "#features" },
     { id: "why-us", label: "Why Dev Bhomi", href: "#why-us" },
     { id: "pricing", label: "Pricing", href: "#pricing" },
-    { id: "support", label: "AMC & Support", href: "#support" },
+    { id: "faq", label: "FAQ", href: "#faq" },
   ];
+
+  // Highlight the nav item for the section currently in view
+  useEffect(() => {
+    const ids = ["solutions", "features", "why-us", "pricing", "faq"];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => e.isIntersecting && setActiveTab(e.target.id));
+      },
+      { rootMargin: "-45% 0px -50% 0px" }
+    );
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3 sm:py-4 px-4 sm:px-8">
