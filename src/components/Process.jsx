@@ -2,12 +2,15 @@ import { useRef } from "react";
 import { motion, useScroll, useSpring } from "framer-motion";
 import { PhoneCall, MonitorPlay, Settings2, Headset } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
+import { PHOTOS } from "../data/images";
+import Photo from "./ui/Photo";
+
 
 const steps = [
-  { icon: PhoneCall, title: "Free Consultation", desc: "Hamare expert aapke business ki zaroorat samajhte hain — call ya office visit.", cls: "from-caramel to-honey", ring: "ring-caramel/30" },
-  { icon: MonitorPlay, title: "Live Demo & Quote", desc: "Aapke data ke saath live demo, aur transparent quotation — koi hidden charge nahi.", cls: "from-teal to-sage", ring: "ring-teal/30" },
-  { icon: Settings2, title: "Install & Migrate", desc: "License activation, cloud setup aur purane software se 100% safe data migration.", cls: "from-berry to-caramel", ring: "ring-berry/30" },
-  { icon: Headset, title: "Training & Support", desc: "Staff training aur AMC ke saath saal bhar unlimited phone & remote support.", cls: "from-sage to-teal", ring: "ring-sage/30" },
+  { icon: PhoneCall, title: "Free Consultation", image: PHOTOS.meetingTable, alt: "Consultant meeting a business owner", desc: "Our consultants understand your business requirements, by phone or at your office.", cls: "from-caramel to-honey", ring: "ring-caramel/30" },
+  { icon: MonitorPlay, title: "Live Demo & Quote", image: PHOTOS.boardroom, alt: "Live software demo for a team", desc: "A live demo of TallyPrime and a clear quotation in writing.", cls: "from-teal to-sage", ring: "ring-teal/30" },
+  { icon: Settings2, title: "Install & Migrate", image: PHOTOS.deskMonitors, alt: "Engineer setting up software on a computer", desc: "Licence activation, configuration and data migration from your previous software.", cls: "from-berry to-caramel", ring: "ring-berry/30" },
+  { icon: Headset, title: "Training & Support", image: PHOTOS.training, alt: "Staff training session", desc: "Training for your team and support after go-live.", cls: "from-sage to-teal", ring: "ring-sage/30" },
 ];
 
 const Process = () => {
@@ -21,9 +24,9 @@ const Process = () => {
         <SectionHeading
           tone="sage"
           badge="How It Works"
-          title="Sirf 4 steps mein aapka business"
-          highlight="digital."
-          subtitle="Pehli call se lekar go-live tak — Dev Bhomi team har step par aapke saath."
+          title="From First Call to Go-Live,"
+          highlight="in Four Steps."
+          subtitle="The DevBhoomi team works with you at every step."
         />
 
         <div ref={ref} className="relative">
@@ -62,6 +65,15 @@ const Process = () => {
                 <div className="pt-2 lg:pt-0">
                   <h3 className="font-display text-xl font-semibold text-mocha">{s.title}</h3>
                   <p className="text-sm text-bean mt-2 leading-relaxed lg:max-w-[240px] lg:mx-auto">{s.desc}</p>
+                  <div className="group mt-5 lg:max-w-[260px] lg:mx-auto">
+                    <Photo
+                      id={s.image}
+                      alt={s.alt}
+                      className="aspect-[16/10] rounded-2xl shadow-lg border-4 border-foam"
+                      imgClassName="group-hover:scale-110"
+                      sizes="(min-width: 1024px) 260px, 80vw"
+                    />
+                  </div>
                 </div>
               </motion.div>
             ))}

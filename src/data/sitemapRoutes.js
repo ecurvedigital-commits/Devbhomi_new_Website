@@ -1,0 +1,28 @@
+// Public, indexable routes. Used by the build to write sitemap.xml (see vite.config.js).
+// Add each new blog post and case study here. Thank-you pages are left out on purpose (noindex).
+export const SITEMAP_ROUTES = [
+  "/",
+  "/about",
+  "/services",
+  "/industries",
+  "/hr-services",
+  "/contact",
+  "/solutions/tallyprime",
+  "/solutions/vtiger-crm",
+  "/solutions/keka-hrms",
+  "/solutions/cybersecurity",
+  "/solutions/hospital-management-software",
+  "/solutions/cloud-backup",
+  "/tally/tss-renewal",
+  "/tally/cloud-access",
+  "/tally/tdl-customisation",
+  "/dpdp-act-guide",
+  "/webinars",
+  "/case-studies",
+  "/areas-we-serve",
+  "/blog",
+  "/blog/tallyprime-silver-vs-gold",
+  "/blog/signs-outgrown-excel-payroll",
+  "/privacy-policy",
+  "/terms",
+];

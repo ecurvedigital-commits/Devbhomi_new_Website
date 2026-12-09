@@ -1,37 +1,46 @@
 import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import { FileCheck2, Cloud, Cpu, CheckCircle2, ArrowRight } from "lucide-react";
 import SectionHeading from "./ui/SectionHeading";
+import { PHOTOS } from "../data/images";
+import Photo from "./ui/Photo";
+
 
 const solutions = [
   {
-    tag: "Most Popular",
+    tag: "Licences",
     title: "TallyPrime Silver & Gold",
-    desc: "Complete accounting, GST returns, e-invoicing, e-way bills, stock management aur automated bank reconciliation.",
+    image: PHOTOS.receiptsCalculator,
+    alt: "Invoices, receipts and a calculator on a desk",
+    desc: "Complete accounting, GST returns, e-invoicing, e-way bills, inventory and automatic bank reconciliation.",
     icon: FileCheck2,
-    features: ["Single & Multi-User Licenses", "One-Click E-Way Bill & E-Invoice", "Full GST & TDS Audit Trail"],
-    glow: "rgba(178,110,60,0.18)",
+    features: ["Single & Multi-User Licenses", "One-Click E-Way Bill & E-Invoice", "GST & TDS Compliance"],
+    glow: "rgba(30,111,217,0.18)",
     check: "text-caramel",
     grad: "from-caramel to-honey",
     soft: "bg-caramel/10 text-caramel border-caramel/20",
   },
   {
-    tag: "High Growth",
-    title: "Dev Bhomi Cloud Tally",
-    desc: "Apna Tally secure cloud server par chalayein. Office, ghar ya travel — kisi bhi laptop ya mobile se login karein.",
+    tag: "Cloud Access",
+    title: "TallyPrime Cloud Access",
+    image: PHOTOS.networkCables,
+    alt: "Network cables in a data centre switch",
+    desc: "Run your existing TallyPrime on Tally's secure cloud. Work from the office, home or while travelling, from any laptop or browser.",
     icon: Cloud,
-    features: ["Zero Local Server Maintenance", "Automatic Daily Cloud Backups", "Ransomware & Virus Protection"],
-    glow: "rgba(47,127,134,0.18)",
+    features: ["No Local Server to Maintain", "Multiple Users on the Same Data", "Secure Access via Tally.NET & PIN"],
+    glow: "rgba(14,116,144,0.18)",
     check: "text-teal",
     grad: "from-teal to-sage",
     soft: "bg-teal/10 text-teal border-teal/20",
   },
   {
-    tag: "Tailor-Made",
-    title: "Custom ERP & TDL Modules",
-    desc: "Aapke business ke unique workflow ke hisaab se customized reports, approval hierarchy aur third-party API integration.",
+    tag: "05 / Custom",
+    title: "Tally Customisation (TDL)",
+    image: PHOTOS.codeScreen,
+    alt: "Code on a developer's screen",
+    desc: "Custom reports, voucher formats and workflows beyond standard Tally features, developed as TDL solutions around your processes.",
     icon: Cpu,
-    features: ["Custom Invoice & Barcodes", "WhatsApp Automated Alerts", "Multi-Branch Consolidated MIS"],
-    glow: "rgba(196,85,63,0.16)",
+    features: ["Custom Invoice Formats & Barcodes", "WhatsApp Payment Reminders", "Branch-wise MIS Reports"],
+    glow: "rgba(79,70,229,0.16)",
     check: "text-berry",
     grad: "from-berry to-caramel",
     soft: "bg-berry/10 text-berry border-berry/20",
@@ -69,16 +78,27 @@ const TiltCard = ({ item, index }) => {
         onMouseMove={onMove}
         onMouseLeave={reset}
         style={{ rotateX: rx, rotateY: ry }}
-        className="group relative h-full bg-foam rounded-[28px] p-7 sm:p-8 border border-sand shadow-[0_10px_40px_rgba(42,24,14,0.05)] hover:shadow-[0_30px_60px_rgba(42,24,14,0.12)] transition-shadow duration-500 flex flex-col overflow-hidden"
+        className="group relative h-full bg-foam rounded-[28px] p-7 sm:p-8 border border-sand shadow-[0_10px_40px_rgba(11,37,69,0.05)] hover:shadow-[0_30px_60px_rgba(11,37,69,0.12)] transition-shadow duration-500 flex flex-col overflow-hidden"
       >
         <motion.div style={{ background: bg }} className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-        <div className={`absolute top-0 inset-x-0 h-1.5 bg-linear-to-r ${item.grad}`} />
+        <div className={`absolute top-0 inset-x-0 h-1.5 z-10 bg-linear-to-r ${item.grad}`} />
 
-        <div className="relative flex items-center justify-between mb-7">
+        <div className="relative -mx-7 sm:-mx-8 -mt-7 sm:-mt-8 mb-2 h-48 overflow-hidden">
+          <Photo
+            id={item.image}
+            alt={item.alt}
+            className="h-full"
+            imgClassName="group-hover:scale-110"
+            sizes="(min-width: 768px) 33vw, 100vw"
+          />
+          <div className="absolute inset-0 bg-linear-to-t from-foam via-foam/20 to-transparent" />
+        </div>
+
+        <div className="relative flex items-end justify-between -mt-12 mb-7">
           <motion.div
             whileHover={{ rotate: [0, -12, 12, 0] }}
             transition={{ duration: 0.6 }}
-            className={`w-14 h-14 rounded-2xl bg-linear-to-br ${item.grad} flex items-center justify-center text-white shadow-lg`}
+            className={`w-14 h-14 rounded-2xl bg-linear-to-br ${item.grad} flex items-center justify-center text-white shadow-xl ring-4 ring-foam`}
           >
             <Icon className="w-7 h-7" />
           </motion.div>
@@ -123,10 +143,10 @@ const Solutions = () => (
     <div className="absolute bottom-0 -left-32 w-96 h-96 bg-sage/15 rounded-full blur-3xl animate-blob [animation-delay:-9s]" />
     <div className="relative max-w-7xl mx-auto px-6">
       <SectionHeading
-        badge="Enterprise Solutions"
-        title="Designed for modern businesses of"
-        highlight="Devbhoomi."
-        subtitle="Licensing se lekar implementation aur daily maintenance tak — hum dete hain end-to-end Tally & ERP solutions."
+        badge="TallyPrime Solutions"
+        title="Everything Around Your"
+        highlight="TallyPrime."
+        subtitle="From licensing to implementation, customisation and everyday support, we provide end-to-end TallyPrime solutions."
       />
       <div className="grid md:grid-cols-3 gap-7">
         {solutions.map((item, i) => (

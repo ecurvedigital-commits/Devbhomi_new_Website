@@ -5,7 +5,7 @@ const tones = {
   sage: "text-sage bg-sage/10 border-sage/25",
   teal: "text-teal bg-teal/10 border-teal/25",
   berry: "text-berry bg-berry/10 border-berry/25",
-  honey: "text-[#9a6a1c] bg-honey/15 border-honey/30",
+  honey: "text-[#0a6fb8] bg-honey/15 border-honey/30",
 };
 
 const SectionHeading = ({ badge, title, highlight, subtitle, tone = "caramel", align = "center", dark = false }) => (
@@ -18,7 +18,7 @@ const SectionHeading = ({ badge, title, highlight, subtitle, tone = "caramel", a
     </Reveal>
     <Reveal delay={0.08}>
       <h2 className={`font-display text-3xl sm:text-4xl lg:text-[44px] font-semibold tracking-tight leading-[1.15] mt-5 ${dark ? "text-cream" : "text-mocha"}`}>
-        {title} {highlight && <span className="text-shine italic">{highlight}</span>}
+        {title} {highlight && <span className={`text-shine ${dark ? "text-shine-light" : ""}`}>{highlight}</span>}
       </h2>
     </Reveal>
     {subtitle && (

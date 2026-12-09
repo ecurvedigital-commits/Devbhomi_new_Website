@@ -2,23 +2,23 @@
 
 @theme {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-display: "Sora", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
 
-  /* Coffee base */
-  --color-foam: #fffdf9;
-  --color-cream: #faf6f0;
-  --color-latte: #f3e8da;
-  --color-sand: #e6d5c3;
-  --color-mocha: #2a180e;
-  --color-roast: #4e3220;
-  --color-bean: #6e5443;
-  --color-caramel: #b26e3c;
+  /* Corporate base: white, light blue and navy (token names kept from the first theme) */
+  --color-foam: #ffffff;
+  --color-cream: #f5f9ff;
+  --color-latte: #e8f1fc;
+  --color-sand: #d3e3f6;
+  --color-mocha: #0b2545;
+  --color-roast: #13315c;
+  --color-bean: #4a6280;
+  --color-caramel: #1e6fd9;
 
-  /* Extra accent colors */
-  --color-honey: #e0a84f;
-  --color-sage: #5e8c6a;
-  --color-teal: #2f7f86;
-  --color-berry: #c4553f;
+  /* Accents: sky, teal-green, cyan, indigo */
+  --color-honey: #4fb3ff;
+  --color-sage: #0f9d8a;
+  --color-teal: #0e7490;
+  --color-berry: #4f46e5;
 
   --animate-marquee: marquee 40s linear infinite;
   --animate-marquee-rev: marquee-rev 40s linear infinite;
@@ -67,24 +67,32 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Subtle coffee-paper grain */
+/* Subtle dot grid */
 .grain::before {
   content: "";
   position: absolute;
   inset: 0;
   pointer-events: none;
   opacity: 0.35;
-  background-image: radial-gradient(rgba(78, 50, 32, 0.08) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(11,37,69, 0.08) 1px, transparent 1px);
   background-size: 18px 18px;
 }
 
 .text-shine {
-  background: linear-gradient(90deg, var(--color-caramel), var(--color-honey), var(--color-berry), var(--color-caramel));
+  background: linear-gradient(90deg, var(--color-caramel), #0ea5e9, var(--color-berry), var(--color-caramel));
   background-size: 200% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   animation: var(--animate-shine);
+  /* Room for the last letter's overhang on every wrapped line */
+  padding-right: 0.12em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.text-shine-light {
+  background-image: linear-gradient(90deg, #7dd3fc, #ffffff, #93c5fd, #7dd3fc);
 }
 
 .pause-hover:hover > * {
@@ -98,4 +106,66 @@ body {
     transition-duration: 0.01ms !important;
   }
   html { scroll-behavior: auto; }
+}
+
+/* Home hero: story-style slide progress */
+@keyframes hero-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+/* Long-form text (guides, blog posts, legal pages) */
+.prose-dbcpl {
+  color: #3e5675;
+  font-size: 16px;
+  line-height: 1.8;
+}
+.prose-dbcpl > * + * { margin-top: 1.1em; }
+.prose-dbcpl h2 {
+  font-family: var(--font-display);
+  color: var(--color-mocha);
+  font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin-top: 0;
+}
+.prose-dbcpl h3 {
+  color: var(--color-mocha);
+  font-size: 1.125rem;
+  font-weight: 700;
+  margin-top: 1.8em;
+}
+.prose-dbcpl strong { color: var(--color-mocha); font-weight: 700; }
+.prose-dbcpl a { color: var(--color-caramel); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.prose-dbcpl ul, .prose-dbcpl ol { padding-left: 0; list-style: none; }
+.prose-dbcpl li { position: relative; padding-left: 1.75em; }
+.prose-dbcpl li + li { margin-top: 0.55em; }
+.prose-dbcpl ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0.35em;
+  top: 0.72em;
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, var(--color-caramel), var(--color-honey));
+}
+.prose-dbcpl ol { counter-reset: step; }
+.prose-dbcpl ol > li { counter-increment: step; padding-left: 2.4em; }
+.prose-dbcpl ol > li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0.15em;
+  width: 1.7em;
+  height: 1.7em;
+  border-radius: 0.6em;
+  background: var(--color-mocha);
+  color: #fff;
+  font-size: 0.8em;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }

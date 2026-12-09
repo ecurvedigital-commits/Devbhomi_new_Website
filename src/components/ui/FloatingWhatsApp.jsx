@@ -1,9 +1,10 @@
 import { motion } from "framer-motion";
 import { MessageCircle } from "lucide-react";
+import { CONTACT } from "../../data/site";
 
 const FloatingWhatsApp = () => (
   <motion.a
-    href="https://wa.me/919876543210?text=Hi%20Dev%20Bhomi%2C%20mujhe%20Tally%20ke%20baare%20mein%20jaankari%20chahiye"
+    href={CONTACT.whatsapp}
     target="_blank"
     rel="noreferrer"
     aria-label="Chat on WhatsApp"
